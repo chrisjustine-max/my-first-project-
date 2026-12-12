@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#204b73">
+<title>Student Profile | Chris Justine B. Brusola</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+body {
+margin: 0;  padding: 24px;  background: #eaf0f5;  color: #243443;  font-family: Arial, sans-serif;  line-height: 1.6;
+}
+.profile-container {
+width: 95%;  max-width: 1000px;  margin: 0 auto;  display: flex;  gap: 20px;  align-items: flex-start;
+}
+.profile-sidebar, .card {
+background: white;  border: 1px solid #d7e1eb;  border-radius: 12px;  box-shadow: 0 5px 15px rgba(31, 60, 85, 0.1);
+}
+.profile-sidebar {
+width: 280px;  flex-shrink: 0;  position: sticky;  top: 20px;  padding: 22px;  text-align: center;
+}
+.photo-wrap {
+margin-bottom: 15px;
+}
+.profile-pic {
+display: block;  width: 130px;  height: 130px;  margin: 0 auto;  object-fit: cover;  border: 3px solid #245b87;
+}
+.student-name {
+margin: 10px 0 5px;  color: #182a3a;  font-size: 24px;
+}
+.student-major {
+margin: 0 0 12px;  color: #6b7a89;  font-size: 13px;
+}
+.badge {
+display: inline-block;  padding: 5px 13px;  border-radius: 20px;  background: #eaf2f9;  color: #183f61;
+font-size: 12px;  font-weight: bold;
+}
+.sidebar-details {
+display: grid;  gap: 9px;  margin-top: 20px;  padding-top: 16px;  border-top: 1px solid #d7e1eb;
+}
+.sidebar-detail {
+padding: 9px;  border: 1px solid #e8eef4;  border-radius: 8px;  background: #fbfdff;
+}
+.sidebar-detail span {
+display: block;  color: #6b7a89;  font-size: 10px;  font-weight: bold;
+}
+.sidebar-detail strong, .sidebar-detail a {
+display: block;  margin-top: 3px;  color: #34495b;  font-size: 12px;  text-decoration: none;  overflow-wrap: anywhere;
+}
+.social-area {
+margin-top: 18px;  padding-top: 15px;  border-top: 1px solid #d7e1eb;
+}
+.social-title {
+color: #6b7a89;  font-size: 11px;  font-weight: bold;  text-transform: uppercase;
+}
+.social-links {
+display: flex;  flex-wrap: wrap;  justify-content: center;  gap: 8px;
+}
+.social-link {
+padding: 6px 10px;  border: 1px solid #dce7f0;  border-radius: 7px;  background: #f5f9fc;  color: #183f61;
+font-size: 11px;  text-decoration: none;
+}
+.social-link:hover {
+background: #245b87;  color: white;
+}
+.profile-main {
+flex: 1;  min-width: 0;
+}
+.card {
+margin-bottom: 15px;  padding: 20px;  text-align: center;
+}
+.card h2 {
+margin-top: 0;  padding-bottom: 8px;  border-bottom: 1px solid #d7e1eb;  color: #245b87;  font-size: 20px;
+}
+.section-number {
+display: none;
+}
+.about-text {
+max-width: 670px;  margin: 0 auto;  color: #506171;  font-size: 13px;  line-height: 1.8;
+}
+.info-grid {
+display: grid;  grid-template-columns: 1fr 1fr;  gap: 9px;
+}
+.info-box {
+min-height: 70px;  display: flex;  flex-direction: column;  justify-content: center;  padding: 10px;
+border: 1px solid #e0e8ef;  border-radius: 8px;  background: #f9fbfd;  overflow-wrap: anywhere;
+}
+.info-label {
+margin-bottom: 4px;  color: #6b7a89;  font-size: 10px;  font-weight: bold;  text-transform: uppercase;
+}
+.info-value {
+color: #34495b;  font-size: 12px;  font-weight: bold;
+}
+.info-value a {
+color: #245b87;  text-decoration: none;
+}
+.skills-list {
+display: flex;  flex-wrap: wrap;  justify-content: center;  gap: 9px;
+}
+.skill-tag {
+padding: 8px 12px;  border: 1px solid #dce7f0;  border-radius: 8px;  background: #eaf2f9;  color: #334e68;
+font-size: 11px;
+}
+.hobby-grid {
+display: grid;  grid-template-columns: 1fr 1fr;  gap: 10px;
+}
+.hobby-box {
+min-height: 90px;  display: flex;  flex-direction: column;  justify-content: center;  padding: 13px;
+border: 1px solid #e0e8ef;  border-radius: 8px;  background: #f9fbfd;
+}
+.hobby-box strong {
+color: #183f61;  font-size: 15px;
+}
+.hobby-box span {
+margin-top: 5px;  color: #6b7a89;  font-size: 11px;
+}
+.goal-paragraph {
+padding: 15px;  border: 1px solid #e0e8ef;  border-radius: 8px;  background: #f9fbfd;
+}
+.goal-paragraph p {
+max-width: 680px;  margin: 0 auto;  color: #506171;  font-size: 12px;  line-height: 1.8;
+}
+.site-footer {
+padding: 5px;  color: #748494;  text-align: center;  font-size: 10px;
+}
+@media (max-width: 760px) {
+.profile-container {
+flex-direction: column;
+}
+.profile-sidebar {
+width: 100%;  position: static;
+}
+.profile-main {
+width: 100%;
+}
+}
+@media (max-width: 500px) {
+body {
+padding: 12px;
+}
+.card {
+padding: 16px;
+}
+.info-grid, .hobby-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+
+<body>
+<main class="profile-container">
+<aside class="profile-sidebar">
+<div class="photo-wrap">
+<img class="profile-pic" src="profile.png.png" alt="Photo of Chris Justine B. Brusola">
+</div>
+
+<h1 class="student-name">Chris Justine B. Brusola</h1>
+<p class="student-major">Bachelor of Science in Information Technology</p>
+<span class="badge">STUDENT PROFILE</span>
+
+<div class="sidebar-details">
+<div class="sidebar-detail">
+<span>AGE</span>
+<strong>18 years old</strong>
+</div>
+<div class="sidebar-detail">
+<span>SCHOOL</span>
+<strong>Catanduanes State University</strong>
+</div>
+<div class="sidebar-detail">
+<span>EMAIL</span>
+<a href="mailto:chrisjustinebordzz@gmail.com">chrisjustinebordzz@gmail.com</a>
+</div>
+<div class="sidebar-detail">
+<span>LOCATION</span>
+<strong>Alibuag, San Andres, Catanduanes</strong>
+</div>
+</div>
+
+<div class="social-area">
+<p class="social-title">Social Links</p>
+<div class="social-links">
+<a class="social-link"
+href="https://www.facebook.com/share/1FwUfK6Np1/"
+target="_blank" rel="noopener noreferrer">Facebook</a>
+<a class="social-link"
+href="https://www.instagram.com/xv.noctis_?gwpx=bzZnNWN3dHdiYTJ0"
+target="_blank" rel="noopener noreferrer">Instagram</a>
+</div>
+</div>
+</aside>
+
+<div class="profile-main">
+<section class="card">
+<h2><span class="section-number">01</span> About Me</h2>
+<p class="about-text">
+I am Chris Justine B. Brusola, a first-year BSIT student at
+Catanduanes State University. I am interested in computers and
+technology. In my free time, I enjoy playing table tennis cooking and workout. 
+I also enjoy trying new things and making good memories with the people around me.
+</p>
+</section>
+
+<section class="card">
+<h2><span class="section-number">02</span> Student Information</h2>
+<div class="info-grid">
+<div class="info-box">
+<span class="info-label">Course</span>
+<span class="info-value">BS Information Technology</span>
+</div>
+<div class="info-box">
+<span class="info-label">Student Status</span>
+<span class="info-value">Undergraduate Student</span>
+</div>
+<div class="info-box">
+<span class="info-label">School</span>
+<span class="info-value">CATANDUANES STATE UNIVERSITY</span>
+</div>
+<div class="info-box">
+<span class="info-label">Year Level</span>
+<span class="info-value">First Year College</span>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="section-number">03</span> Personal Information</h2>
+<div class="info-grid">
+<div class="info-box">
+<span class="info-label">Full Name</span>
+<span class="info-value">Chris Justine B. Brusola</span>
+</div>
+<div class="info-box">
+<span class="info-label">Age</span>
+<span class="info-value">18 years old</span>
+</div>
+<div class="info-box">
+<span class="info-label">Address</span>
+<span class="info-value">Alibuag, San Andres, Catanduanes</span>
+</div>
+<div class="info-box">
+<span class="info-label">Date of Birth</span>
+<span class="info-value">October 23, 2008</span>
+</div>
+<div class="info-box">
+<span class="info-label">Gender</span>
+<span class="info-value">Male</span>
+</div>
+<div class="info-box">
+<span class="info-label">Contact Number</span>
+<span class="info-value">09060575762</span>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="section-number">04</span> Skills &amp; Strengths</h2>
+<div class="skills-list">
+<span class="skill-tag">Adaptability</span>
+<span class="skill-tag">Teamwork</span>
+<span class="skill-tag">Willingness to learn</span>
+<span class="skill-tag">Communication</span>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="section-number">05</span> Hobbies &amp; Interests</h2>
+<div class="hobby-grid">
+<div class="hobby-box">
+<strong>Spending time with family and friends</strong>
+<span>Creating memories and strengthening relationships</span>
+</div>
+<div class="hobby-box">
+<strong>Table Tennis</strong>
+<span>A sport I enjoy in my free time</span>
+</div>
+<div class="hobby-box">
+<strong>Listening to Music</strong>
+<span>A way to relax and unwind in my free time</span>
+</div>
+<div class="hobby-box">
+<strong>Interested in self-improvement</strong>
+<span>A way to grow and develop as a person</span>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2><span class="section-number">06</span> Goals &amp; Career Direction</h2>
+<div class="goal-paragraph">
+<p>
+My goals are to complete my BSIT degree, strengthen my practical IT
+skills, and create projects that show what I have learned. In the
+future, I hope to build a rewarding career in technology and
+continue growing professionally.
+</p>
+</div>
+</section>
+
+<footer class="site-footer">
+CHRIS JUSTINE B. BRUSOLA · STUDENT PROFILE
+</footer>
+</div>
+</main>
+</body>
+</html>
